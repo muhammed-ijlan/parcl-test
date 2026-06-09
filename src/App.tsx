@@ -1,20 +1,29 @@
-import React from "react";
+import React, { useMemo } from "react";
 import "./App.css";
 import "./assets/css/globals.css";
-// import "./assets/css/react-slick.css";
-// import "slick-carousel/slick/slick.css";
-import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
+import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useRoutes } from "react-router-dom";
 import Router from "./routes/Router";
-import theme from "./theme";
+import { createAppTheme } from "./theme";
+import { ColorModeProvider, useColorMode } from "./context/ColorModeContext";
 
-function App() {
+const ThemedApp: React.FC = () => {
+  const { darkMode } = useColorMode();
+  const theme = useMemo(() => createAppTheme(darkMode), [darkMode]);
   const routing = useRoutes(Router);
+
   return (
     <ThemeProvider theme={theme}>
+      <CssBaseline />
       <div className="App">{routing}</div>
     </ThemeProvider>
   );
-}
+};
+
+const App: React.FC = () => (
+  <ColorModeProvider>
+    <ThemedApp />
+  </ColorModeProvider>
+);
 
 export default App;

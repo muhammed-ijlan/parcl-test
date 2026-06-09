@@ -23,10 +23,7 @@
   border-radius: 10px;
 }
 
-body {
-  /* background-color: var(--color-background); */
-  background-color: #fff;
-}
+/* body background is managed by MUI CssBaseline via the active theme */
 
 *,
 *::before,
