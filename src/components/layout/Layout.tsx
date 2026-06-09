@@ -31,7 +31,8 @@ const Layout = () => {
             [theme.breakpoints.up("sm")]: {
               maxWidth: "100%"
             },
-            width: "calc(100vw - 6px)"
+            width: "calc(100vw - 6px)",
+            flex: 1,
           }}
         >
           <Outlet />
