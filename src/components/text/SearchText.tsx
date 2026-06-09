@@ -6,15 +6,15 @@ import SearchIcon from "@mui/icons-material/Search";
 
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
-  // backgroundColor: alpha(theme.palette.common.white, 0.15),
-  // "&:hover": {
-  //   backgroundColor: alpha(theme.palette.common.white, 0.25),
-  // },
-  background: "linear-gradient(to right, #64aeb8, #64bdb7)",
+  background:
+    theme.palette.mode === "dark"
+      ? "linear-gradient(to right, rgba(0,180,192,0.25), rgba(0,160,172,0.2))"
+      : "linear-gradient(to right, #64aeb8, #64bdb7)",
+  border: theme.palette.mode === "dark" ? "1px solid rgba(0,219,227,0.3)" : "none",
   borderRadius: "5px",
   height: "57px",
-  width: "100%"
-  // background: "white",
+  width: "100%",
+  transition: "background 0.3s ease, border-color 0.3s ease",
 }));
 
 const SearchIconWrapper = styled("div")(({ theme }) => ({
@@ -28,8 +28,8 @@ const SearchIconWrapper = styled("div")(({ theme }) => ({
   "& svg": {
     color: "white",
     width: "38px",
-    height: "38px"
-  }
+    height: "38px",
+  },
 }));
 
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
@@ -41,23 +41,14 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   lineHeight: "48px",
   "& .MuiInputBase-input": {
     padding: theme.spacing(1, 1, 1, 0),
-    // vertical padding + font size from searchIcon
     paddingLeft: "80px",
     transition: theme.transitions.create("width"),
-    width: "100%"
+    width: "100%",
+    "&::placeholder": {
+      color: "rgba(255,255,255,0.75)",
+      opacity: 1,
+    },
   },
-  "& .MuiInputBase-input::-webkit-input-placeholder": {
-    color: "white",
-    fontSize: "24px",
-    fontWeight: 400,
-    lineHeight: "48px"
-  },
-  "& .MuiInputBase-input.Mui-disabled::-webkit-input-placeholder": {
-    color: "white",
-    fontSize: "24px",
-    fontWeight: 400,
-    lineHeight: "48px"
-  }
 }));
 
 interface Props {
