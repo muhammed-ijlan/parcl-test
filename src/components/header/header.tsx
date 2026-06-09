@@ -4,87 +4,83 @@ import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { Navigation } from "../navigation";
-import { useTheme, useThemeProps } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import { Menu, Close } from "@mui/icons-material";
 import { Logo } from "../logo/logo";
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { selectLoginUser } from "../../store/auth/selectors";
-import { useNavigate } from "react-router-dom";
-import { styled } from "@mui/material/styles";
-
-const StyledLogoLeaked = styled("img")({
-  marginLeft: "20px",
-  width: "200px"
-});
 
 const Header: FC = () => {
-  const [visibleMenu, setVisibleMenu] = useState<boolean>(false);
-  const { breakpoints } = useTheme();
-  const dispatch = useAppDispatch();
-  const username = useAppSelector(selectLoginUser);
-  const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const theme    = useTheme();
+  const isDark   = theme.palette.mode === "dark";
+  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
 
-  const matchMobileView = useMediaQuery(breakpoints.down("lg"));
+  const headerBg     = isDark ? "#0d1e25" : "#173039";
+  const mobileMenuBg = isDark ? "#0d1e25" : "#173039";
+
   return (
-    <Box sx={{ backgroundColor: "#173039" }}>
-      <Container
-        sx={{
-          [breakpoints.up("sm")]: {
-            maxWidth: "1400px"
-          },
-          pt: "30px",
-          pb: "8px"
-        }}
-      >
+    <Box
+      component="header"
+      sx={{ backgroundColor: headerBg, transition: "background-color 0.3s ease", position: "relative", zIndex: 1100 }}
+    >
+      <Container sx={{ [theme.breakpoints.up("sm")]: { maxWidth: "1400px" } }}>
         <Box
           sx={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between"
+            justifyContent: "space-between",
+            minHeight: "88px",
+            gap: 2,
           }}
         >
+          {/* Logo */}
           <Logo />
-          <Box sx={{ ml: "auto", display: { md: "inline-flex", lg: "none" } }}>
-            <IconButton onClick={() => setVisibleMenu(!visibleMenu)}>
+
+          {/* Desktop nav */}
+          <Box sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center" }}>
+            <Navigation />
+          </Box>
+
+          {/* Mobile hamburger */}
+          <Box sx={{ display: { xs: "flex", lg: "none" }, ml: "auto" }}>
+            <IconButton
+              onClick={() => setMobileOpen(v => !v)}
+              aria-label="open navigation menu"
+              sx={{ color: "white" }}
+            >
               <Menu />
             </IconButton>
           </Box>
-          <Box
-            sx={{
-              width: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexDirection: { xs: "column", lg: "row" },
-              transition: theme => theme.transitions.create(["top"]),
-              ...matchMobileView && {
-                py: 6,
-                backgroundColor: "background.paper",
-                zIndex: "appBar",
-                position: "fixed",
-                height: { xs: "100vh", lg: "auto" },
-                top: visibleMenu ? 0 : "-120vh",
-                left: 0
-              }
-            }}
-          >
-            <Box />
-            <Navigation />
-            {visibleMenu &&
-              matchMobileView &&
-              <IconButton
-                sx={{
-                  position: "fixed",
-                  top: 10,
-                  right: 10
-                }}
-                onClick={() => setVisibleMenu(!visibleMenu)}
-              >
-                <Close />
-              </IconButton>}
-          </Box>
         </Box>
       </Container>
+
+      {/* Mobile drawer overlay */}
+      {isMobile && (
+        <Box
+          sx={{
+            display: mobileOpen ? "flex" : "none",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            position: "fixed",
+            inset: 0,
+            backgroundColor: mobileMenuBg,
+            zIndex: 1200,
+            pt: 8,
+            pb: 6,
+            gap: 1,
+            transition: "opacity 0.3s ease",
+          }}
+        >
+          <IconButton
+            onClick={() => setMobileOpen(false)}
+            aria-label="close navigation menu"
+            sx={{ position: "absolute", top: 16, right: 16, color: "white" }}
+          >
+            <Close />
+          </IconButton>
+          <Navigation onNavigate={() => setMobileOpen(false)} />
+        </Box>
+      )}
     </Box>
   );
 };
